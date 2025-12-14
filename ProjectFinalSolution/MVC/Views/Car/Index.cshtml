@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+
+}
+
+
+<h1>Car Listings</h1>
+<div class="container my-5">
+    <div class="row">
+        <aside class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Filter</div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Color</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="White" id="colorWhite">
+                            <label class="form-check-label" for="colorWhite">White</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Blue" id="colorBlue">
+                            <label class="form-check-label" for="colorBlue">Blue</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Grey" id="colorGrey">
+                            <label class="form-check-label" for="colorGrey">Grey</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Black" id="colorBlack">
+                            <label class="form-check-label" for="colorBlack">Black</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Red" id="colorRed">
+                            <label class="form-check-label" for="colorRed">Red</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Car Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="SUV" id="typeSUV">
+                            <label class="form-check-label" for="typeSUV">SUV</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Luxury" id="typeLuxury">
+                            <label class="form-check-label" for="typeLuxury">Luxury</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Sports" id="typeSports">
+                            <label class="form-check-label" for="typeSports">Sports</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Truck" id="typeTruck">
+                            <label class="form-check-label" for="typeTruck">Truck</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Sedan" id="typeSedan">
+                            <label class="form-check-label" for="typeSedan">Sedan</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Availability</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Available" id="availableTrue">
+                            <label class="form-check-label" for="availableTrue">Available</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Unavailable" id="availableFalse">
+                            <label class="form-check-label" for="availableFalse">Unavailable</label>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Plan Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Hourly" id="planHourly">
+                            <label class="form-check-label" for="planHourly">Hourly</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Daily" id="planDaily">
+                            <label class="form-check-label" for="planDaily">Daily</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Price Range ($)</h6>
+                        <input type="range" class="form-range" id="priceRange" min="0" max="50000" value="50000">
+                        <div class="d-flex justify-content-between">
+                            <span>$0</span>
+                            <span id="priceRangeValue">$50000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0 text-muted" id="resultsCount">0 Cars found </h5>
+                <div class="d-flex align-items-center">
+                    <span class="me-2 text-muted">Sort by:</span>
+                    <select class="form-select w-auto" id="sortBy">
+                        <option value="">Relevance</option>
+                        <option value="priceLowHigh">Price: Low to High</option>
+                        <option value="priceHighLow">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="carListings" class="row g-4"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/carlist.js"></script>
+}

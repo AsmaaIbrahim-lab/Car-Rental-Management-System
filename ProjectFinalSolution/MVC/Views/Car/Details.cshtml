@@ -1,0 +1,53 @@
+﻿@model MVC.Models.DTOs.CarsGetDTOById
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container my-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <div class="main-image-container mb-2 d-flex align-items-center justify-content-center">
+                <img id="currentImage" src="" class="img-fluid main-img shadow-sm" alt="Car Main">
+            </div>
+
+            <div class="row g-2 justify-content-center" id="thumbnails"></div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="mb-2">
+                <span id="availabilityBadge" class="badge bg-success rounded-pill px-3 py-2">Available</span>
+            </div>
+
+            <h1 class="fw-bold display-6 mb-1" id="carModel">Car Model</h1>
+
+            <div class="price-tag my-3">
+                <span class="fs-2 fw-bold text-secondary" id="carPrice">$0</span>
+                <span class="text-muted" id="carPriceUnit">/day</span>
+            </div>
+
+         
+            <h5 class="fw-bold mb-3">Car Features</h5>
+            <ul class="list-unstyled row mb-4" id="carFeatures"></ul>
+
+            <div class="bg-light p-4 rounded mt-4">
+                <a href="/Reservation?carId=@Model.Id" class=" book-now-btn btn  btn-orange w-100 py-3 fw-bold shadow-sm">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <h3 class="fw-bold mb-4">You May Also Like</h3>
+        <div class="row g-4" id="relatedCars"></div>
+    </div>
+</div>
+
+<script>
+    window.carId = @Model.Id;
+</script>
+
+<script src="~/js/cardetails.js"></script>

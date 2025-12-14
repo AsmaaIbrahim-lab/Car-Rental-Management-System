@@ -1,0 +1,136 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+:root {
+    --primary: #ff6b35; /* main brand color */
+    --secondary: #00bcd4; /* accent color */
+    --accent: #ffd93d; /* highlight/hover */
+    --dark: #1a1a1a; /* text dark */
+    --light-bg: #f7f7f7; /* page background */
+    --card-bg: #ffffff; /* card background */
+    --card-shadow: rgba(0,0,0,0.1);
+    --btn-hover: var(--accent);
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: var(--light-bg);
+    font-family: 'Cairo', sans-serif;
+}
+
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Almarai', sans-serif;
+    color: var(--primary);
+}
+
+.eng-text {
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--primary);
+}
+
+.btn-custom {
+    background-color: var(--primary);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+    .btn-custom:hover {
+        background-color: var(--accent);
+        color: black !important;
+    }
+
+.img-container {
+    background-image: url('/images/About.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: #fff;
+}
+
+    .img-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1;
+    }
+
+    .img-container h2,
+    .img-container p {
+        position: relative;
+        z-index: 2;
+    }
+
+.carousel-img {
+    height: 450px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+    .carousel-img:hover {
+        transform: scale(1.02);
+    }
+
+.card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s all ease;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+.card-title {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.card-text {
+    color: #444;
+}
+
+.card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.brand-logos img {
+    width: 90px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+    .brand-logos img:hover {
+        transform: scale(1.1);
+    }

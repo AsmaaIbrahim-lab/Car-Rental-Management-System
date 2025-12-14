@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Success";
+    var reservationId = ViewBag.ReservationId;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h1 class="text-success mb-4"> Reservation  Successed! </h1>
+                    <h3>Booking Confirmed</h3>
+                    <p class="lead">Reservation ID: <strong>#@reservationId</strong></p>
+
+                    <div class="mt-4">
+                        <a asp-action="Payment" asp-route-reservationId="@reservationId" class="btn btn-orange btn-lg me-2">
+                            Go to Payment
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">
+                            Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

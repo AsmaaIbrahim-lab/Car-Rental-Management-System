@@ -1,0 +1,26 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var role = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+    var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName") ?? "User";
+}
+
+<ul class="navbar-nav ms-auto">
+    @if (!string.IsNullOrEmpty(role))
+    {
+        <li class="nav-item me-2">
+            <span class="nav-link">Hello, @userName (@role)</span>
+        </li>
+        <li class="nav-item">
+            <form method="post" action="/Auth/Logout">
+                <button type="submit" class="btn btn-orange">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-orange" href="/Auth/Index">Login</a>
+        </li>
+    }
+</ul>
