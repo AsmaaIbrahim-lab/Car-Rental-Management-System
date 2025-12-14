@@ -1,0 +1,46 @@
+﻿body {
+    background: var(--light-bg);
+    height: 100vh;
+    margin: 0;
+}
+
+.main-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.left-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    padding: 40px;
+    overflow-y: auto;
+}
+
+#form-container {
+    width: 100%;
+    max-width: 600px; /* wider to fit 2-column layout */
+}
+
+.right-section {
+    flex: 1;
+    position: relative;
+}
+
+.car-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+}
+
+.switch {
+    margin-top: 15px;
+    display: block;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+}

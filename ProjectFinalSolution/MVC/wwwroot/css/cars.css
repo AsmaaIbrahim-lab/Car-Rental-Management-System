@@ -1,0 +1,23 @@
+﻿.main-img {
+    max-height: 420px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.thumb-img {
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform .12s ease;
+    max-height: 120px;
+    object-fit: cover;
+}
+
+    .thumb-img.active-thumb {
+        box-shadow: 0 0 0 3px rgba(255,107,53,0.15); /* matches primary */
+        transform: scale(1.02);
+    }
+
+.fade-out {
+    opacity: 0.2;
+    transition: opacity .18s ease;
+}

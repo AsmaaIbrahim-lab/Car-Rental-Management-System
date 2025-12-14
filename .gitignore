@@ -1,0 +1,30 @@
+# Visual Studio / VS Code
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build / Output folders
+bin/
+obj/
+Debug/
+Release/
+
+# Rider
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node / JS (if any)
+node_modules/
+
+# Others
+*.vsix
+*.nupkg
+*.cache

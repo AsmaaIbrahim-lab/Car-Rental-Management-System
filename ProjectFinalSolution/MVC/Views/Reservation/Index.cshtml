@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Book Car";
+    var carId = ViewBag.CarId ?? 0;
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- FORM LEFT -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white p-4">
+                    <h4 class="fw-bold mb-3">Rental Details <small class="text-muted ms-2">Step 1 of 2</small></h4>
+                    <p class="text-muted small mb-0">Please provide your rental information</p>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-action="Confirm" method="post">
+                        <input type="hidden" name="CarId" value="@carId" />
+
+                        <h5 class="fw-bold mb-3">Rental Info</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Pick-up Location</label>
+                                <input type="text" name="PickupLocation" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Pick-up Date</label>
+                                <input type="date" name="PickupStartDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Pick-up Time</label>
+                                <input type="time" name="pickupStartTime" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Drop-off Location</label>
+                                <input type="text" name="DropoffLocation" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Drop-off Date</label>
+                                <input type="date" name="PickupEndDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Drop-off Time</label>
+                                <input type="time" name="pickupEndTime" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange py-3 fw-bold w-100">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white p-4">
+                    <h5 class="fw-bold mb-0">Rental Summary</h5>
+                </div>
+                <div class="card-body p-4">
+                    <img id="summaryCarImage" src="" alt="Car" class="img-fluid rounded mb-3">
+                    <h6 id="summaryCarName" class="fw-bold"></h6>
+                    <p id="summaryCarType"></p>
+                    <p id="summaryCarColor"></p>
+                    <p id="summaryRentalPrice" class="fw-bold text-primary">$0.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const storedCar = localStorage.getItem('selectedCar');
+        if(storedCar){
+            const car = JSON.parse(storedCar);
+            document.getElementById('summaryCarImage').src = car.imageUrl || '/images/default-car.jpg';
+            document.getElementById('summaryCarName').textContent = car.model;
+            document.getElementById('summaryCarType').textContent = `Type: ${car.type}`;
+            document.getElementById('summaryCarColor').textContent = `Color: ${car.color}`;
+            document.getElementById('summaryRentalPrice').textContent = `$${car.pricePerUnit.toFixed(2)} ${car.unit}`;
+        }
+    });
+</script>
+
